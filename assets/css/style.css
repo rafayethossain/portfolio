@@ -778,20 +778,17 @@ body.cursor-ready .cursor-dot { opacity: 1; }
 }
 
 @media (max-width: 640px) {
-	.connect { grid-template-columns: 1fr; gap: 1.1rem; text-align: center; }
-	.connect__track { flex-direction: column; height: 76px; }
-	.connect__track::before {
-		left: 50%;
-		right: auto;
-		top: 0;
-		bottom: 0;
-		width: 2px;
-		height: 100%;
-		transform: translateX(-50%);
-		background-image: linear-gradient(180deg, var(--lav-500) 0 6px, transparent 6px 14px);
-		background-size: 2px 14px;
-	}
+	.connect { gap: 0.5rem 0.4rem; padding: clamp(1rem, 3vw, 1.5rem); }
 	.connect__end { min-width: 0; }
+	.connect__icon { width: 42px; height: 42px; margin-bottom: 0.3rem; }
+	.connect__icon svg { width: 18px; height: 18px; }
+	.connect__title { font-size: 0.95rem; }
+	.connect__text { font-size: 0.72rem; }
+	.connect__bridge { gap: 0.35rem; }
+	.connect__track { padding-block: 0.2rem; }
+	.connect__node { width: 8px; height: 8px; }
+	.connect__node--you { width: 12px; height: 12px; }
+	.connect__bridge-label { font-size: 0.62rem; }
 }
 
 /* ---------- Work ---------- */

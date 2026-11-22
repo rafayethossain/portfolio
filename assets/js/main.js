@@ -281,6 +281,8 @@
 			if (window.location && /^https?:$/.test(window.location.protocol)) {
 				src += "&origin=" + encodeURIComponent(window.location.origin);
 			}
+			var titleEl = lightbox.querySelector(".lightbox__title");
+			if (titleEl) titleEl.textContent = (trigger && trigger.getAttribute("data-video-title")) || "Video walkthrough";
 			frame.src = src;
 			lightbox.classList.add("is-open");
 			lightbox.setAttribute("aria-hidden", "false");
