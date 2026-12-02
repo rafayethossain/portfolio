@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+	<title>Vista.Q case study — requirements for a garment quality system | Rafayet Hossain</title>
+	<meta name="description" content="How the requirements behind Vista.Q were mapped: 12 modules, 106 requirements, four surfaces, for a quality system designed to track 170,000+ pieces a day." />
+	<meta name="author" content="Rafayet Hossain" />
+	<meta name="theme-color" content="#412F6B" />
+	<link rel="canonical" href="https://rafayethossain.github.io/portfolio/vistaq.html" />
+
+	<!-- Open Graph -->
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Vista.Q — putting the defect on screen while the operator can still act" />
+	<meta property="og:description" content="12 modules, 106 requirements, four surfaces. A case study in business analysis for a garment quality system." />
+	<meta property="og:url" content="https://rafayethossain.github.io/portfolio/vistaq.html" />
+	<meta property="og:site_name" content="Rafayet Hossain" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:image" content="https://rafayethossain.github.io/portfolio/assets/img/og/portfolio-card.png" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Rafayet Hossain — Business Analyst and IT Project Manager in Dhaka" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Vista.Q — putting the defect on screen while the operator can still act" />
+	<meta name="twitter:description" content="12 modules, 106 requirements, four surfaces. A case study in business analysis for a garment quality system." />
+	<meta name="twitter:image" content="https://rafayethossain.github.io/portfolio/assets/img/og/portfolio-card.png" />
+
+	<link rel="icon" href="assets/img/logo/logo.png" />
+
+	<!-- Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+	<link rel="stylesheet" href="assets/css/style.css" />
+
+	<script type="importmap">
+	{
+	  "imports": {
+	    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+	    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+	  }
+	}
+	</script>
+
+	<noscript>
+		<style>
+			.preloader, .cursor, .cursor-dot, .progress { display: none !important; }
+			[data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
+			.cs-visual__canvas { display: none !important; }
+		</style>
+	</noscript>
+
+	<!-- Structured data -->
+	<script type="application/ld+json">
+	{
+	  "@context": "https://schema.org",
+	  "@type": "BreadcrumbList",
+	  "itemListElement": [
+	    { "@type": "ListItem", "position": 1, "name": "Rafayet Hossain", "item": "https://rafayethossain.github.io/portfolio/" },
+	    { "@type": "ListItem", "position": 2, "name": "Selected work", "item": "https://rafayethossain.github.io/portfolio/#work" },
+	    { "@type": "ListItem", "position": 3, "name": "Vista.Q case study", "item": "https://rafayethossain.github.io/portfolio/vistaq.html" }
+	  ]
+	}
+	</script>
+</head>
+<body class="casepage">
+
+	<a class="skip-link" href="#main">Skip to content</a>
+
+	<!-- Custom cursor -->
+	<div class="cursor" id="cursor" aria-hidden="true"></div>
+	<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+	<!-- Scroll progress -->
+	<div class="progress" id="progress" aria-hidden="true"><span></span></div>
+
+	<!-- Navigation -->
+	<header class="nav" id="nav">
+		<div class="nav__inner">
+			<a class="nav__brand" href="index.html" aria-label="RH. Rafayet Hossain — home">
+				<span class="nav__mono">RH</span><span class="nav__dot">.</span>
+			</a>
+			<nav class="nav__links" aria-label="Primary">
+				<a href="index.html#work">Work</a>
+				<a href="index.html#about">About</a>
+				<a href="index.html#services">Services</a>
+				<a href="index.html#process">Process</a>
+				<a href="index.html#insights">Insights</a>
+			</nav>
+			<a class="nav__cta" href="index.html#contact">Let&rsquo;s talk</a>
+			<button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+				<span></span><span></span>
+			</button>
+		</div>
+	</header>
+
+	<!-- Mobile menu -->
+	<div class="mobilemenu" id="mobileMenu" aria-hidden="true">
+		<nav class="mobilemenu__links" aria-label="Mobile">
+			<a href="index.html#work"><span>02</span>Work</a>
+			<a href="index.html#about"><span>03</span>About</a>
+			<a href="index.html#services"><span>04</span>Services</a>
+			<a href="index.html#process"><span>05</span>Process</a>
+			<a href="index.html#insights"><span>07</span>Insights</a>
+			<a href="index.html#contact"><span>08</span>Contact</a>
+		</nav>
+		<div class="mobilemenu__foot">
+			<a href="mailto:rafayet14@gmail.com">rafayet14@gmail.com</a>
+			<a href="https://www.linkedin.com/in/rafayethossain/" target="_blank" rel="me noopener">LinkedIn &nearr;</a>
+		</div>
+	</div>
+
+	<main id="main">
+
+		<!-- CASE HERO -->
+		<section class="cs-hero" id="top">
+			<div class="container">
+				<a class="cs-back" href="index.html#work"><span aria-hidden="true">&larr;</span> Selected work</a>
+				<p class="eyebrow" data-reveal><span class="eyebrow__num">02</span><span class="eyebrow__dot"></span>Case study &middot; Readymade garments</p>
+				<h1 class="cs-title" data-reveal>Vista.Q</h1>
+				<p class="cs-sub" data-reveal>Quality monitoring for garment factories. The point was never a dashboard. It was to put the defect on screen while the operator could still do something about it.</p>
+
+				<dl class="cs-meta" data-reveal>
+					<div><dt>Role</dt><dd>Business analysis &amp; product definition</dd></div>
+					<div><dt>Built at</dt><dd>TechnoVista Limited</dd></div>
+					<div><dt>Scale</dt><dd>8 factories, 192 lines, 170,000+ pieces a day</dd></div>
+					<div><dt>Surfaces</dt><dd>Web, tablet, TV, API</dd></div>
+					<div><dt>Status</dt><dd>Requirements and design complete, ready for development</dd></div>
+				</dl>
+
+				<div class="cs-actions" data-reveal>
+					<a class="case__video magnetic" href="https://www.youtube.com/watch?v=aWLNXVv4OLY" target="_blank" rel="me noopener" data-video="aWLNXVv4OLY" data-video-title="Vista.Q walkthrough">
+						<span class="case__video-play" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+						</span>
+						<span class="case__video-text"><strong>Watch the walkthrough</strong><em>YouTube &middot; product demo</em></span>
+						<span class="case__video-dur" aria-hidden="true">Demo</span>
+					</a>
+					<a class="case__more" href="index.html#work">All selected work <span aria-hidden="true">&rarr;</span></a>
+				</div>
+			</div>
+		</section>
+
+		<!-- SCENE -->
+		<div class="container">
+			<figure class="cs-visual" data-reveal>
+				<canvas class="cs-visual__canvas" id="module-canvas" aria-hidden="true"></canvas>
+				<figcaption class="cs-visual__cap"><span>Twelve modules</span><span>Four surfaces, one requirements core</span></figcaption>
+			</figure>
+		</div>
+
+		<!-- SITUATION -->
+		<section class="cs-section">
+			<div class="container">
+				<div class="cs-prose">
+					<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>The situation</p>
+					<h2 class="cs-h2" data-reveal>Quality was measured after the money was spent.</h2>
+					<p data-reveal>A garment factory finds out it has a quality problem at the end of the line. By then the cutting is done, the sewing is committed, and sometimes the fabric order has already been repeated. The inspection data that would have caught it lives on paper sheets: collected at shift end, re-keyed into a spreadsheet, read the next morning.</p>
+					<p data-reveal>Everyone in that chain was doing their job. The information simply arrived after the decision it was meant to inform. That is an analysis problem before it is a software problem &mdash; and it is the kind of problem that gets misread as &ldquo;build a dashboard.&rdquo;</p>
+					<p data-reveal>Vista.Q was specified from the other end: what does a supervisor need to see, at the moment of the defect, to stop it spreading? Everything else &mdash; the modules, the screens, the reports &mdash; had to earn its place against that question.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- CONSTRAINTS -->
+		<section class="cs-section">
+			<div class="container">
+				<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>What made it hard</p>
+				<h2 class="cs-h2" data-reveal>Three constraints that shaped every screen.</h2>
+
+				<div class="cs-cards">
+					<article class="cs-card" data-reveal>
+						<span class="cs-card__num">01</span>
+						<h3>Factory floors are not offices</h3>
+						<p>The tablet has to keep working when the Wi-Fi drops mid-inspection, then sync when the signal returns. Offline-first was a requirement, not a nice-to-have.</p>
+					</article>
+					<article class="cs-card" data-reveal>
+						<span class="cs-card__num">02</span>
+						<h3>Many clients, one product</h3>
+						<p>Each factory wants its own users, data, and reports, with no leakage between them. That means multi-tenant isolation designed into the requirements, not bolted on per deployment.</p>
+					</article>
+					<article class="cs-card" data-reveal>
+						<span class="cs-card__num">03</span>
+						<h3>Read from three metres away</h3>
+						<p>The TV dashboards are watched standing up, across a noisy floor. They refresh every 60 seconds and answer one question at a glance. Nobody is going to click through a menu on a wall.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ARTIFACTS -->
+		<section class="cs-section">
+			<div class="container">
+				<div class="cs-split">
+					<div class="cs-prose">
+						<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>What I produced</p>
+						<h2 class="cs-h2" data-reveal>The paperwork that makes a build possible.</h2>
+						<p data-reveal>I led the business analysis: as-is process mapping, the requirements baseline, the screen-level design brief, and the acceptance criteria the build is measured against. The numbers below are the size of that handoff.</p>
+						<p data-reveal>Every requirement carries an ID and an acceptance criterion, so a developer can build from it without guessing and a manager can sign it off without a translator.</p>
+					</div>
+
+					<ol class="cs-figures">
+						<li data-reveal><span class="cs-figure">106+</span><span class="cs-figure__label">functional requirements</span></li>
+						<li data-reveal><span class="cs-figure">122</span><span class="cs-figure__label">features specified</span></li>
+						<li data-reveal><span class="cs-figure">98</span><span class="cs-figure__label">screens designed</span></li>
+						<li data-reveal><span class="cs-figure">151</span><span class="cs-figure__label">API endpoints contracted</span></li>
+						<li data-reveal><span class="cs-figure">12</span><span class="cs-figure__label">modules, one product</span></li>
+						<li data-reveal><span class="cs-figure">34</span><span class="cs-figure__label">documents from brief to handoff</span></li>
+					</ol>
+				</div>
+			</div>
+		</section>
+
+		<!-- MODULES -->
+		<section class="cs-section">
+			<div class="container">
+				<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>The shape of the system</p>
+				<h2 class="cs-h2" data-reveal>Twelve modules, grouped by who needs them.</h2>
+				<p class="cs-lede" data-reveal>A module list is not an architecture. Grouping it by the person using it is what turns a feature list into a design brief.</p>
+
+				<div class="cs-modules">
+					<div class="cs-module" data-reveal>
+						<p class="cs-module__head"><span>Access &amp; setup</span><span>02</span></p>
+						<ul>
+							<li>Users &amp; access management</li>
+							<li>Master data</li>
+						</ul>
+					</div>
+					<div class="cs-module" data-reveal>
+						<p class="cs-module__head"><span>Plan &amp; run the floor</span><span>05</span></p>
+						<ul>
+							<li>Planning</li>
+							<li>Cutting</li>
+							<li>Sewing</li>
+							<li>Finishing</li>
+							<li>Operations</li>
+						</ul>
+					</div>
+					<div class="cs-module" data-reveal>
+						<p class="cs-module__head"><span>See &amp; act</span><span>03</span></p>
+						<ul>
+							<li>Dashboards</li>
+							<li>Reports</li>
+							<li>Corrective &amp; preventive action</li>
+						</ul>
+					</div>
+					<div class="cs-module" data-reveal>
+						<p class="cs-module__head"><span>On the floor</span><span>02</span></p>
+						<ul>
+							<li>Tablet application</li>
+							<li>TV display</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- TARGETS -->
+		<section class="cs-section">
+			<div class="container">
+				<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>How success is measured</p>
+				<h2 class="cs-h2" data-reveal>Targets written into the requirements.</h2>
+
+				<div class="cs-kpis">
+					<div class="cs-kpi" data-reveal><span class="cs-kpi__num">&lt;4%</span><span class="cs-kpi__label">defects per hundred units</span></div>
+					<div class="cs-kpi" data-reveal><span class="cs-kpi__num">&gt;95%</span><span class="cs-kpi__label">first-time pass rate</span></div>
+					<div class="cs-kpi" data-reveal><span class="cs-kpi__num">&lt;5 min</span><span class="cs-kpi__label">issue response time</span></div>
+					<div class="cs-kpi" data-reveal><span class="cs-kpi__num">+5%</span><span class="cs-kpi__label">production efficiency</span></div>
+				</div>
+
+				<p class="cs-note" data-reveal>These are the targets the requirements were written against, not audited production results. I would rather publish the target and the method than a number I cannot stand behind.</p>
+			</div>
+		</section>
+
+		<!-- WHAT IT PROVES -->
+		<section class="cs-section">
+			<div class="container">
+				<div class="cs-prose">
+					<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>What it proves</p>
+					<h2 class="cs-h2" data-reveal>The domain changes. The method does not.</h2>
+					<p data-reveal>The same sequence ran on a government portal, an INGO payroll system, and a broadcast schedule: find the person who feels the problem, map how the work actually happens, write down what would fix it, and hold the build to that definition. Vista.Q is the largest version so far &mdash; twelve modules, four surfaces, one requirements core.</p>
+					<p data-reveal>If your project has a gap between what the business asked for and what the team is building, that gap is the work.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- CTA -->
+		<section class="contact section cs-cta">
+			<div class="container contact__inner">
+				<p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__dot"></span>Next step</p>
+				<h2 class="contact__title" data-reveal>Have a brief that <em>keeps changing shape?</em></h2>
+				<p class="contact__lead" data-reveal>Tell me what is not working. I will tell you honestly whether I can help, and where I would start.</p>
+				<div class="cs-cta__actions" data-reveal>
+					<a class="btn btn--primary magnetic" href="index.html#contact">
+						<span>Start a conversation</span>
+						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					</a>
+					<a class="btn btn--ghost magnetic" href="index.html#work">See the other work</a>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<!-- VIDEO LIGHTBOX -->
+	<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+		<div class="lightbox__backdrop" data-lightbox-close></div>
+		<div class="lightbox__panel" role="document">
+			<div class="lightbox__bar">
+				<span class="lightbox__title" id="lightboxTitle">Vista.Q &mdash; walkthrough</span>
+				<button class="lightbox__close" type="button" data-lightbox-close aria-label="Close video">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+				</button>
+			</div>
+			<div class="lightbox__frame">
+				<iframe id="lightboxFrame" title="Vista.Q walkthrough on YouTube" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+			</div>
+		</div>
+	</div>
+
+	<!-- FOOTER -->
+	<footer class="footer">
+		<div class="container footer__inner">
+			<a class="footer__brand" href="index.html"><span class="nav__mono">RH</span><span class="nav__dot">.</span></a>
+			<p class="footer__copy">&copy; <span id="year">2026</span> Rafayet Hossain &middot; Dhaka, Bangladesh</p>
+			<span class="footer__updated">Last updated &middot; December 2026</span>
+			<a class="footer__top" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+		</div>
+	</footer>
+
+	<script src="assets/js/main.js"></script>
+	<script type="module" src="assets/js/scene.js"></script>
+</body>
+</html>

@@ -15,9 +15,18 @@
 	<meta property="og:title" content="Rafayet Hossain — Business Analyst &amp; IT Project Manager" />
 	<meta property="og:description" content="Rafayet Hossain is a business system analyst and IT project manager in Dhaka. Eight years turning the brief into software people use — garments, government, and broadcast." />
 	<meta property="og:url" content="https://rafayethossain.github.io/portfolio/" />
-	<meta property="og:image" content="https://rafayethossain.github.io/portfolio/assets/img/hero/4.png" />
-	<meta property="og:image:alt" content="Portrait of Rafayet Hossain in a navy suit with folded arms" />
+	<meta property="og:site_name" content="Rafayet Hossain" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:image" content="https://rafayethossain.github.io/portfolio/assets/img/og/portfolio-card.png" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Rafayet Hossain — Business Analyst and IT Project Manager in Dhaka" />
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Rafayet Hossain — Business Analyst &amp; IT Project Manager" />
+	<meta name="twitter:description" content="Eight years turning the brief into software people use — garments, government, and broadcast." />
+	<meta name="twitter:image" content="https://rafayethossain.github.io/portfolio/assets/img/og/portfolio-card.png" />
+	<meta name="twitter:image:alt" content="Rafayet Hossain — Business Analyst and IT Project Manager in Dhaka" />
 
 	<link rel="icon" href="assets/img/logo/logo.png" />
 
@@ -28,11 +37,35 @@
 
 	<link rel="stylesheet" href="assets/css/style.css" />
 
+	<script type="importmap">
+	{
+	  "imports": {
+	    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+	    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+	  }
+	}
+	</script>
+
 	<noscript>
 		<style>
 			.preloader, .cursor, .cursor-dot, .progress { display: none !important; }
 			[data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
-			.connect__node { opacity: 1 !important; transform: none !important; }
+			.hero__canvas, .handoff__canvas { display: none !important; }
+			/* Without WebGL the handoff labels become the diagram: a caption row */
+			.handoff__labels {
+				position: static !important;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 0.85rem;
+				padding: 1rem clamp(1rem, 3vw, 1.4rem) 1.1rem;
+				border-top: 1px solid var(--line);
+			}
+			.handoff__label, .handoff__label--you {
+				max-width: none; margin: 0; padding: 0;
+				align-self: start; justify-self: start;
+				text-align: left; align-items: flex-start;
+			}
+			.handoff__label--right { text-align: right; align-items: flex-end; justify-self: end; }
+			.handoff__label--you { justify-self: center; text-align: center; align-items: center; }
 		</style>
 	</noscript>
 
@@ -53,7 +86,7 @@
     "https://www.youtube.com/channel/UCsTNdhx0etbm-571LVTCW2g/"
 	  ],
 	  "worksFor": { "@type": "Organization", "name": "TechnoVista Limited" },
-	  "image": "https://rafayethossain.github.io/portfolio/assets/img/hero/4.png",
+	  "image": "https://rafayethossain.github.io/portfolio/assets/img/hero/4.webp",
 	  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Shanto-Mariam University of Creative Technology" },
 	  "knowsAbout": ["Business Analysis", "Project Management", "Software Quality Assurance", "Requirements Engineering", "Digital Transformation", "Lean Six Sigma"]
 	}
@@ -101,12 +134,12 @@
 	<!-- Mobile menu -->
 	<div class="mobilemenu" id="mobileMenu" aria-hidden="true">
 		<nav class="mobilemenu__links" aria-label="Mobile">
-			<a href="#work"><span>01</span>Work</a>
-			<a href="#about"><span>02</span>About</a>
-			<a href="#services"><span>03</span>Services</a>
-			<a href="#process"><span>04</span>Process</a>
-			<a href="#insights"><span>05</span>Insights</a>
-			<a href="#contact"><span>06</span>Contact</a>
+			<a href="#work"><span>02</span>Work</a>
+			<a href="#about"><span>03</span>About</a>
+			<a href="#services"><span>04</span>Services</a>
+			<a href="#process"><span>05</span>Process</a>
+			<a href="#insights"><span>07</span>Insights</a>
+			<a href="#contact"><span>08</span>Contact</a>
 		</nav>
 		<div class="mobilemenu__foot">
 			<a href="mailto:rafayet14@gmail.com">rafayet14@gmail.com</a>
@@ -118,6 +151,7 @@
 
 		<!-- HERO -->
 		<section class="hero" id="top">
+			<canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
 			<div class="hero__grid">
 				<div class="hero__content">
 					<p class="eyebrow" data-reveal>
@@ -151,7 +185,10 @@
 				<div class="hero__visual" data-reveal>
 					<div class="hero__portrait">
 						<div class="hero__panel" aria-hidden="true"></div>
-						<img src="assets/img/hero/4.png" alt="Portrait of Rafayet Hossain" class="hero__img" id="heroImg" />
+						<picture>
+							<source srcset="assets/img/hero/4.webp" type="image/webp" />
+							<img src="assets/img/hero/4.png" alt="Portrait of Rafayet Hossain" class="hero__img" id="heroImg" width="990" height="1080" fetchpriority="high" />
+						</picture>
 						<div class="hero__badge">
 							<span class="hero__badge-num">8+</span>
 							<span class="hero__badge-label">years turning<br>specs into systems</span>
@@ -189,49 +226,31 @@
 		<!-- PROBLEM -->
 		<section class="problem section" id="problem">
 			<div class="container">
-				<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>The problem I solve</p>
+				<p class="eyebrow" data-reveal><span class="eyebrow__num">01</span><span class="eyebrow__dot"></span>The problem I solve</p>
 				<div class="problem__statement">
 					<h2 class="display" data-reveal>
 						Most software projects don&rsquo;t fail in the code. <em>They fail in the handoff.</em>
 					</h2>
 				</div>
 
-				<!-- Connect the dots -->
-				<div class="connect" data-reveal>
-					<div class="connect__end">
-						<span class="connect__icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-								<circle cx="9" cy="8" r="3"/>
-								<path d="M3.5 19a5.5 5.5 0 0 1 11 0"/>
-								<path d="M16 6.2a3 3 0 0 1 0 5.6"/>
-								<path d="M17.5 14.2a5.5 5.5 0 0 1 3 4.8"/>
-							</svg>
-						</span>
-						<span class="connect__title">The business</span>
-						<span class="connect__text">what people actually need</span>
-					</div>
-
-					<div class="connect__bridge">
-						<div class="connect__track" aria-hidden="true">
-							<span class="connect__node"></span>
-							<span class="connect__node"></span>
-							<span class="connect__node connect__node--you"></span>
-							<span class="connect__node"></span>
-							<span class="connect__node"></span>
+				<!-- Handoff network: requirements flow in, converge on the analyst, ship out -->
+				<div class="handoff" data-reveal>
+					<canvas class="handoff__canvas" id="handoff-canvas" aria-hidden="true"></canvas>
+					<div class="handoff__labels">
+						<div class="handoff__label handoff__label--side">
+							<span class="handoff__kicker">In</span>
+							<span class="handoff__title">The business</span>
+							<span class="handoff__text">what people actually need</span>
 						</div>
-						<span class="connect__bridge-label"><b>The handoff</b> &mdash; where I sit</span>
-					</div>
-
-					<div class="connect__end">
-						<span class="connect__icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-								<path d="M8 8l-4 4 4 4"/>
-								<path d="M16 8l4 4-4 4"/>
-								<path d="M13 6l-2 12"/>
-							</svg>
-						</span>
-						<span class="connect__title">The build</span>
-						<span class="connect__text">what the team ships</span>
+						<div class="handoff__label handoff__label--you">
+							<span class="handoff__kicker handoff__kicker--accent">The handoff</span>
+							<span class="handoff__title">Where I sit</span>
+						</div>
+						<div class="handoff__label handoff__label--side handoff__label--right">
+							<span class="handoff__kicker">Out</span>
+							<span class="handoff__title">The build</span>
+							<span class="handoff__text">what the team ships</span>
+						</div>
 					</div>
 				</div>
 
@@ -244,14 +263,17 @@
 		<section class="work section" id="work">
 			<div class="container">
 				<div class="section__head">
-					<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Selected work</p>
+					<p class="eyebrow" data-reveal><span class="eyebrow__num">02</span><span class="eyebrow__dot"></span>Selected work</p>
 					<h2 class="display" data-reveal>Proof, not promises.</h2>
 				</div>
 
 				<!-- Featured: Vista.Q -->
 				<article class="case case--feature" data-reveal>
 					<div class="case__media">
-						<img src="assets/img/portfolio/vistaq.png" alt="Vista.Q quality monitoring dashboard on the production floor" loading="lazy" />
+						<picture>
+							<source srcset="assets/img/portfolio/vistaq.webp" type="image/webp" />
+							<img src="assets/img/portfolio/vistaq.png" alt="Vista.Q quality monitoring dashboard on the production floor" loading="lazy" width="1080" height="1080" />
+						</picture>
 						<span class="case__tag">Featured product</span>
 					</div>
 					<div class="case__body">
@@ -267,13 +289,16 @@
 							<div class="case__point"><span class="case__point-num">500+</span><span>concurrent users across 8 factories, 192 lines</span></div>
 						</div>
 						<p class="case__note">Designed to a target of DHU under 4%, a 95%+ first-time pass rate, and issue response under five minutes &mdash; from as-is process mapping through 106 requirements, UAT, and factory-floor training.</p>
-						<a class="case__video magnetic" href="https://www.youtube.com/watch?v=aWLNXVv4OLY" target="_blank" rel="me noopener" data-video="aWLNXVv4OLY">
-							<span class="case__video-play" aria-hidden="true">
-								<svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-							</span>
-							<span class="case__video-text"><strong>Watch the Vista.Q walkthrough</strong><em>YouTube &middot; product demo</em></span>
-							<span class="case__video-dur" aria-hidden="true">Demo</span>
-						</a>
+						<div class="case__actions">
+							<a class="case__video magnetic" href="https://www.youtube.com/watch?v=aWLNXVv4OLY" target="_blank" rel="me noopener" data-video="aWLNXVv4OLY" data-video-title="Vista.Q walkthrough">
+								<span class="case__video-play" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+								</span>
+								<span class="case__video-text"><strong>Watch the Vista.Q walkthrough</strong><em>YouTube &middot; product demo</em></span>
+								<span class="case__video-dur" aria-hidden="true">Demo</span>
+							</a>
+							<a class="case__more" href="vistaq.html">Read the case study <span aria-hidden="true">&rarr;</span></a>
+						</div>
 					</div>
 				</article>
 
@@ -282,7 +307,10 @@
 
 					<article class="case" data-reveal>
 						<div class="case__media">
-							<img src="assets/img/portfolio/ets.png" alt="Eco-Tourism Sundarban visitor portal" loading="lazy" />
+							<picture>
+								<source srcset="assets/img/portfolio/ets.webp" type="image/webp" />
+								<img src="assets/img/portfolio/ets.png" alt="Eco-Tourism Sundarban visitor portal" loading="lazy" width="1080" height="1080" />
+							</picture>
 						</div>
 						<div class="case__body">
 							<div class="case__meta"><span>Government &middot; Bangladesh Forest Department</span></div>
@@ -294,7 +322,10 @@
 
 					<article class="case" data-reveal>
 						<div class="case__media">
-							<img src="assets/img/portfolio/care.png" alt="CARE Bangladesh integrated HR and payroll system" loading="lazy" />
+							<picture>
+								<source srcset="assets/img/portfolio/care.webp" type="image/webp" />
+								<img src="assets/img/portfolio/care.png" alt="CARE Bangladesh integrated HR and payroll system" loading="lazy" width="1080" height="1080" />
+							</picture>
 						</div>
 						<div class="case__body">
 							<div class="case__meta"><span>INGO &middot; CARE Bangladesh</span></div>
@@ -305,7 +336,10 @@
 
 					<article class="case" data-reveal>
 						<div class="case__media">
-							<img src="assets/img/portfolio/tapa.png" alt="Tottho Apa management information system" loading="lazy" />
+							<picture>
+								<source srcset="assets/img/portfolio/tapa.webp" type="image/webp" />
+								<img src="assets/img/portfolio/tapa.png" alt="Tottho Apa management information system" loading="lazy" width="1080" height="1080" />
+							</picture>
 						</div>
 						<div class="case__body">
 							<div class="case__meta"><span>Government &middot; Ministry of Women &amp; Children Affairs</span></div>
@@ -316,7 +350,10 @@
 
 					<article class="case" data-reveal>
 						<div class="case__media">
-							<img src="assets/img/portfolio/bms.png" alt="Broadcast management system for a TV channel" loading="lazy" />
+							<picture>
+								<source srcset="assets/img/portfolio/bms.webp" type="image/webp" />
+								<img src="assets/img/portfolio/bms.png" alt="Broadcast management system for a TV channel" loading="lazy" width="1080" height="1080" />
+							</picture>
 						</div>
 						<div class="case__body">
 							<div class="case__meta"><span>Media &middot; Television</span></div>
@@ -335,18 +372,21 @@
 			<div class="container about__grid">
 				<div class="about__visual" data-reveal>
 					<div class="about__frame">
-						<img src="assets/img/hero/7.png" alt="Portrait of Rafayet Hossain in a navy suit" loading="lazy" class="about__img" />
+						<picture>
+							<source srcset="assets/img/hero/7.webp" type="image/webp" />
+							<img src="assets/img/hero/7.png" alt="Portrait of Rafayet Hossain in a navy suit" loading="lazy" class="about__img" width="1033" height="1079" />
+						</picture>
 						<span class="about__frame-corner" aria-hidden="true"></span>
 					</div>
 					<figure class="about__sigcard" aria-hidden="true">
-						<img src="assets/img/signature.png" alt="" class="about__sig" />
+						<img src="assets/img/signature.png" alt="" class="about__sig" width="400" height="200" />
 						<span class="about__sigcard-rule"></span>
 						<figcaption class="about__sigcard-caption">Rafayet Hossain &middot; Business Analyst</figcaption>
 					</figure>
 					<p class="about__caption" data-reveal>&mdash; the guy who reads the requirements twice.</p>
 				</div>
 				<div class="about__content">
-					<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Who you&rsquo;d be working with</p>
+					<p class="eyebrow" data-reveal><span class="eyebrow__num">03</span><span class="eyebrow__dot"></span>Who you&rsquo;d be working with</p>
 					<h2 class="display" data-reveal>A business analyst who&rsquo;s read the code &mdash; and sat with the client.</h2>
 					<div class="about__text">
 						<p data-reveal>I started on the technical side. My degree is in Computer Science &amp; Engineering, and my first role was as a software engineer before I moved into analysis. That order matters: I&rsquo;ve been the developer who received a vague ticket, so I write requirements the way I&rsquo;d want to receive them.</p>
@@ -394,7 +434,7 @@
 		<section class="services section" id="services">
 			<div class="container">
 				<div class="section__head">
-					<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>What I do</p>
+					<p class="eyebrow" data-reveal><span class="eyebrow__num">04</span><span class="eyebrow__dot"></span>What I do</p>
 					<h2 class="display" data-reveal>Four ways I make projects land.</h2>
 				</div>
 
@@ -462,7 +502,7 @@
 		<section class="process section" id="process">
 			<div class="container">
 				<div class="section__head">
-					<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>How I work</p>
+					<p class="eyebrow" data-reveal><span class="eyebrow__num">05</span><span class="eyebrow__dot"></span>How I work</p>
 					<h2 class="display" data-reveal>From a messy brief to a system people use.</h2>
 				</div>
 
@@ -510,8 +550,8 @@
 		<section class="credentials section" id="credentials">
 			<div class="container credentials__grid">
 				<div class="credentials__intro" data-reveal>
-					<p class="eyebrow"><span class="eyebrow__dot"></span>Credentials</p>
-					<h2 class="display">Trained, measured,<br>and still studying.</h2>
+					<p class="eyebrow" data-reveal><span class="eyebrow__num">06</span><span class="eyebrow__dot"></span>Credentials</p>
+					<h2 class="display" data-reveal>Trained, measured,<br>and still studying.</h2>
 				</div>
 				<div class="credentials__list">
 					<div class="cred" data-reveal>
@@ -542,28 +582,28 @@
 		<section class="insights section" id="insights">
 			<div class="container">
 				<div class="section__head">
-					<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Writing &amp; talks</p>
+					<p class="eyebrow" data-reveal><span class="eyebrow__num">07</span><span class="eyebrow__dot"></span>Writing &amp; talks</p>
 					<h2 class="display" data-reveal>Notes from the work.</h2>
-					<p class="section__sub" data-reveal>I write about the parts projects skip: communication, requirements, and keeping a plan honest. Longer pieces live on Medium; the demos are on YouTube.</p>
+					<p class="section__sub" data-reveal>I write about the parts projects skip: requirements, stakeholders, and keeping a plan honest. Longer guides live on my blog; the walkthroughs are on YouTube.</p>
 				</div>
 
 				<div class="insights__grid">
-					<a class="insight" href="https://rafayethossain.medium.com/" target="_blank" rel="me noopener" data-reveal>
-						<span class="insight__meta">Guide &middot; Medium</span>
-						<h3 class="insight__title">A practical guide to mastering Agile Scrum</h3>
-						<p class="insight__desc">The pillars, the roles, the artifacts, and the events &mdash; with a real project to show how it fits together.</p>
+					<a class="insight" href="https://rafayethossain.github.io/mastering-stakeholder-management-guide/" target="_blank" rel="me noopener" data-reveal>
+						<span class="insight__meta">Stakeholders &middot; Aug 2025</span>
+						<h3 class="insight__title">Mastering stakeholder management</h3>
+						<p class="insight__desc">Identify, analyze, and engage the people who can make or break a project &mdash; from stakeholder analysis to a RACI chart a team will actually follow.</p>
 						<span class="insight__arrow" aria-hidden="true">&nearr;</span>
 					</a>
-					<a class="insight" href="https://rafayethossain.medium.com/" target="_blank" rel="me noopener" data-reveal>
-						<span class="insight__meta">Communication &middot; Medium</span>
-						<h3 class="insight__title">Talking so stakeholders actually hear you</h3>
-						<p class="insight__desc">Turning technical detail into a story decision-makers can act on &mdash; without losing the facts.</p>
+					<a class="insight" href="https://rafayethossain.github.io/mastering-project-management-for-business-analysts/" target="_blank" rel="me noopener" data-reveal>
+						<span class="insight__meta">Delivery &middot; Aug 2025</span>
+						<h3 class="insight__title">Mastering project management as a business analyst</h3>
+						<p class="insight__desc">Scope, risk, and the parts of delivery a BA is often asked to own without formal authority &mdash; and how to carry them without stepping on the PM.</p>
 						<span class="insight__arrow" aria-hidden="true">&nearr;</span>
 					</a>
-					<a class="insight" href="https://rafayethossain.medium.com/" target="_blank" rel="me noopener" data-reveal>
-						<span class="insight__meta">Planning &middot; Medium</span>
-						<h3 class="insight__title">Building a project plan that survives contact</h3>
-						<p class="insight__desc">Objectives, stakeholder collaboration, and risk mitigation that hold up once real work starts.</p>
+					<a class="insight" href="https://rafayethossain.github.io/how-to-write-test-cases-guide/" target="_blank" rel="me noopener" data-reveal>
+						<span class="insight__meta">Quality &middot; Aug 2025</span>
+						<h3 class="insight__title">How to write a test case</h3>
+						<p class="insight__desc">Turning &ldquo;the login should work&rdquo; into steps a developer cannot argue with and a tester can run the same way twice.</p>
 						<span class="insight__arrow" aria-hidden="true">&nearr;</span>
 					</a>
 					<a class="insight" href="https://www.youtube.com/channel/UCsTNdhx0etbm-571LVTCW2g/" target="_blank" rel="me noopener" data-reveal>
@@ -573,13 +613,15 @@
 						<span class="insight__arrow" aria-hidden="true">&nearr;</span>
 					</a>
 				</div>
+
+				<p class="insights__foot" data-reveal>Since 2020 I&rsquo;ve also written a 17-part software-testing series in Bangla for people starting out in QA. <a href="https://medium.com/career-insight" target="_blank" rel="me noopener">Read it on Medium &nearr;</a></p>
 			</div>
 		</section>
 
 		<!-- CONTACT -->
 		<section class="contact section" id="contact">
 			<div class="container contact__inner">
-				<p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__dot"></span>Next step</p>
+				<p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__num">08</span><span class="eyebrow__dot"></span>Next step</p>
 				<h2 class="contact__title" data-reveal>
 					Have a project that <em>can&rsquo;t afford to fail?</em>
 				</h2>
@@ -598,7 +640,8 @@
 				<div class="contact__details" data-reveal>
 					<div class="contact__detail">
 						<span class="contact__detail-label">Phone / WhatsApp</span>
-						<a href="https://wa.me/8801710493613" target="_blank" rel="me noopener">+880 1710 493613</a>
+						<a href="tel:+8801710493613">+880 1710 493613</a>
+						<a class="contact__detail-alt" href="https://wa.me/8801710493613" target="_blank" rel="me noopener">Message on WhatsApp &nearr;</a>
 					</div>
 					<div class="contact__detail">
 						<span class="contact__detail-label">Elsewhere</span>
@@ -615,17 +658,17 @@
 	</main>
 
 	<!-- VIDEO LIGHTBOX -->
-	<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista.Q walkthrough video" aria-hidden="true">
+	<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
 		<div class="lightbox__backdrop" data-lightbox-close></div>
 		<div class="lightbox__panel" role="document">
 			<div class="lightbox__bar">
-				<span class="lightbox__title">Vista.Q &mdash; walkthrough</span>
+				<span class="lightbox__title" id="lightboxTitle">Vista.Q &mdash; walkthrough</span>
 				<button class="lightbox__close" type="button" data-lightbox-close aria-label="Close video">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
 				</button>
 			</div>
 			<div class="lightbox__frame">
-				<iframe id="lightboxFrame" title="Vista.Q walkthrough on YouTube" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+				<iframe id="lightboxFrame" title="Vista.Q walkthrough on YouTube" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
 			</div>
 		</div>
 	</div>
@@ -641,5 +684,6 @@
 	</footer>
 
 	<script src="assets/js/main.js"></script>
+	<script type="module" src="assets/js/scene.js"></script>
 </body>
 </html>

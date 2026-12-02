@@ -104,6 +104,46 @@
 		update();
 	}
 
+	/* ---------- Scroll spy ---------- */
+	function initScrollSpy() {
+		var links = Array.prototype.slice.call(
+			document.querySelectorAll('.nav__links a[href^="#"], .mobilemenu__links a[href^="#"]')
+		);
+		if (!links.length) return;
+
+		var pairs = links.map(function (link) {
+			var id = link.getAttribute("href");
+			var target = id && id.length > 1 ? document.querySelector(id) : null;
+			return target ? { link: link, target: target } : null;
+		}).filter(Boolean);
+		if (!pairs.length) return;
+
+		var ticking = false;
+
+		function update() {
+			var marker = window.pageYOffset + window.innerHeight * 0.3;
+			var active = null;
+			pairs.forEach(function (pair) {
+				var top = pair.target.getBoundingClientRect().top + window.pageYOffset;
+				if (top <= marker) active = pair.target;
+			});
+			pairs.forEach(function (pair) {
+				if (pair.target === active) pair.link.setAttribute("aria-current", "true");
+				else pair.link.removeAttribute("aria-current");
+			});
+			ticking = false;
+		}
+
+		window.addEventListener("scroll", function () {
+			if (!ticking) {
+				window.requestAnimationFrame(update);
+				ticking = true;
+			}
+		}, { passive: true });
+		window.addEventListener("resize", update, { passive: true });
+		update();
+	}
+
 	/* ---------- Mobile menu ---------- */
 	function initMobileMenu() {
 		var burger = document.getElementById("navBurger");
@@ -260,7 +300,9 @@
 				var navHeight = (document.getElementById("nav") || {}).offsetHeight || 0;
 				var top = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 12;
 				window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
-				// update focus for a11y without jump
+				// move keyboard focus with the view, without a second scroll
+				if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+				target.focus({ preventScroll: true });
 				if (history.pushState) history.pushState(null, "", id);
 			});
 		});
@@ -273,6 +315,7 @@
 		if (!lightbox || !frame) return;
 
 		var lastTrigger = null;
+		var focusRaf = null;
 
 		function open(videoId, trigger) {
 			lastTrigger = trigger || null;
@@ -282,16 +325,26 @@
 				src += "&origin=" + encodeURIComponent(window.location.origin);
 			}
 			var titleEl = lightbox.querySelector(".lightbox__title");
-			if (titleEl) titleEl.textContent = (trigger && trigger.getAttribute("data-video-title")) || "Video walkthrough";
+			var videoTitle = (trigger && trigger.getAttribute("data-video-title")) || "Video walkthrough";
+			if (titleEl) titleEl.textContent = videoTitle;
+			frame.title = videoTitle;
 			frame.src = src;
 			lightbox.classList.add("is-open");
 			lightbox.setAttribute("aria-hidden", "false");
 			document.body.style.overflow = "hidden";
+			// wait a frame so the panel is visible before moving focus into it
 			var closeBtn = lightbox.querySelector(".lightbox__close");
-			if (closeBtn) closeBtn.focus();
+			if (focusRaf) window.cancelAnimationFrame(focusRaf);
+			if (closeBtn) {
+				focusRaf = window.requestAnimationFrame(function () {
+					focusRaf = null;
+					if (lightbox.classList.contains("is-open")) closeBtn.focus();
+				});
+			}
 		}
 
 		function close() {
+			if (focusRaf) { window.cancelAnimationFrame(focusRaf); focusRaf = null; }
 			lightbox.classList.remove("is-open");
 			lightbox.setAttribute("aria-hidden", "true");
 			frame.src = "about:blank"; // stop playback
@@ -344,6 +397,7 @@
 		initPreloader();
 		initCursor();
 		initScrollUI();
+		initScrollSpy();
 		initMobileMenu();
 		initReveal();
 		initCounters();
