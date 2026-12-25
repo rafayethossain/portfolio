@@ -360,6 +360,7 @@ body.cursor-ready .cursor-dot { opacity: 1; }
 	color: var(--ink);
 	display: inline-flex;
 	align-items: baseline;
+	transition: color 0.3s var(--ease-soft);
 }
 .nav__dot { color: var(--copper); }
 .nav__mono { font-family: var(--mono); font-weight: 500; }
@@ -401,7 +402,8 @@ body.cursor-ready .cursor-dot { opacity: 1; }
 	background: var(--lav-800);
 	padding: 0.6rem 1.3rem;
 	border-radius: 100px;
-	transition: background 0.3s var(--ease-soft);
+	transition: background 0.3s var(--ease-soft), color 0.3s var(--ease-soft),
+		box-shadow 0.3s var(--ease-soft);
 }
 .nav__cta:hover { background: var(--lav-700); }
 
@@ -412,6 +414,7 @@ body.cursor-ready .cursor-dot { opacity: 1; }
 	border-radius: 50%;
 	border: 1px solid var(--line-control);
 	position: relative;
+	transition: border-color 0.3s var(--ease-soft);
 }
 .nav__burger span {
 	position: absolute;
@@ -420,7 +423,8 @@ body.cursor-ready .cursor-dot { opacity: 1; }
 	height: 1.5px;
 	background: var(--ink);
 	transform: translateX(-50%);
-	transition: transform 0.35s var(--ease), top 0.35s var(--ease);
+	transition: transform 0.35s var(--ease), top 0.35s var(--ease),
+		background-color 0.3s var(--ease-soft);
 }
 .nav__burger span:nth-child(1) { top: 17px; }
 .nav__burger span:nth-child(2) { top: 24px; }
@@ -501,6 +505,26 @@ body.cursor-ready .cursor-dot { opacity: 1; }
 	padding-block: 0.3rem;
 	margin-block: -0.3rem;
 }
+
+/* While the mobile menu is open the nav sits on the dark overlay:
+   drop the scrolled bar and flip brand, CTA and close button to light ink. */
+body.menu-open .nav,
+body.menu-open .nav.is-scrolled {
+	background: transparent;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	box-shadow: none;
+	--focus-ring: var(--copper-light);
+}
+body.menu-open .nav__brand { color: var(--paper); }
+body.menu-open .nav__dot { color: var(--copper-light); }
+body.menu-open .nav__cta {
+	background: transparent;
+	color: var(--paper);
+	box-shadow: inset 0 0 0 1px var(--line-light-strong);
+}
+body.menu-open .nav__burger { border-color: var(--line-light-strong); }
+body.menu-open .nav__burger span { background: var(--paper); }
 
 /* ---------- Hero ---------- */
 .hero {

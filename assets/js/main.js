@@ -158,6 +158,7 @@
 			open = state;
 			burger.classList.toggle("is-open", state);
 			menu.classList.toggle("is-open", state);
+			document.body.classList.toggle("menu-open", state);
 			burger.setAttribute("aria-expanded", String(state));
 			burger.setAttribute("aria-label", state ? "Close menu" : "Open menu");
 			menu.setAttribute("aria-hidden", String(!state));
@@ -185,6 +186,24 @@
 		menu.querySelectorAll("a").forEach(function (link) {
 			link.addEventListener("click", function () { setOpen(false, false); });
 		});
+
+		// Brand and CTA sit above the overlay: close the menu before they act
+		var nav = document.getElementById("nav");
+		if (nav) {
+			nav.querySelectorAll("a").forEach(function (link) {
+				link.addEventListener("click", function () {
+					if (open) setOpen(false, false);
+				});
+			});
+		}
+
+		// Close if the layout switches back to the desktop nav (e.g. tablet rotation)
+		var desktop = window.matchMedia("(min-width: 821px)");
+		function onDesktop(e) {
+			if (e.matches && open) setOpen(false, false);
+		}
+		if (desktop.addEventListener) desktop.addEventListener("change", onDesktop);
+		else if (desktop.addListener) desktop.addListener(onDesktop);
 
 		document.addEventListener("keydown", function (e) {
 			if (!open) return;
