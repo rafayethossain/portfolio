@@ -150,8 +150,11 @@
 		var menu = document.getElementById("mobileMenu");
 		if (!burger || !menu) return;
 		var open = false;
+		var mainEl = document.getElementById("main");
+		var footerEl = document.querySelector(".footer");
+		var focusRaf = null;
 
-		function setOpen(state) {
+		function setOpen(state, restoreFocus) {
 			open = state;
 			burger.classList.toggle("is-open", state);
 			menu.classList.toggle("is-open", state);
@@ -159,18 +162,49 @@
 			burger.setAttribute("aria-label", state ? "Close menu" : "Open menu");
 			menu.setAttribute("aria-hidden", String(!state));
 			document.body.style.overflow = state ? "hidden" : "";
+			// Keep the page behind the open menu out of keyboard / screen-reader reach
+			if (mainEl) mainEl.inert = state;
+			if (footerEl) footerEl.inert = state;
+			if (focusRaf) window.cancelAnimationFrame(focusRaf);
+			if (state) {
+				focusRaf = window.requestAnimationFrame(function () {
+					focusRaf = null;
+					if (!open) return;
+					var first = menu.querySelector("a");
+					if (first) first.focus();
+				});
+			} else if (restoreFocus) {
+				burger.focus();
+			}
 		}
 
 		burger.addEventListener("click", function () {
-			setOpen(!open);
+			setOpen(!open, open);
 		});
 
 		menu.querySelectorAll("a").forEach(function (link) {
-			link.addEventListener("click", function () { setOpen(false); });
+			link.addEventListener("click", function () { setOpen(false, false); });
 		});
 
 		document.addEventListener("keydown", function (e) {
-			if (e.key === "Escape" && open) setOpen(false);
+			if (!open) return;
+			if (e.key === "Escape") {
+				setOpen(false, true);
+				return;
+			}
+			if (e.key !== "Tab") return;
+			// Keep Tab cycling between the burger and the menu links
+			var menuLinks = Array.prototype.slice.call(menu.querySelectorAll("a"));
+			if (!menuLinks.length) return;
+			var first = burger;
+			var last = menuLinks[menuLinks.length - 1];
+			if (e.shiftKey && document.activeElement === first) {
+				e.preventDefault();
+				last.focus();
+			} else if (!e.shiftKey && document.activeElement === last) {
+				e.preventDefault();
+				first.focus();
+			}
 		});
 	}
 
