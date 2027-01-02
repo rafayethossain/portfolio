@@ -439,6 +439,67 @@
 		});
 	}
 
+	/* ---------- Photo lightbox (field evidence) ---------- */
+	function initPhotoLightbox() {
+		var box = document.getElementById("photoLightbox");
+		var img = document.getElementById("photoLightboxImg");
+		if (!box || !img) return;
+
+		var captionEl = document.getElementById("photoLightboxCaption");
+		var titleEl = document.getElementById("photoLightboxTitle");
+		var lastTrigger = null;
+		var focusRaf = null;
+
+		function open(link) {
+			lastTrigger = link;
+			var title = link.getAttribute("data-photo-title") || "Field evidence";
+			var imgEl = link.querySelector("img");
+			img.src = link.getAttribute("href");
+			img.alt = imgEl ? imgEl.alt : title;
+			if (titleEl) titleEl.textContent = title;
+			if (captionEl) captionEl.textContent = title;
+			box.classList.add("is-open");
+			box.setAttribute("aria-hidden", "false");
+			document.body.style.overflow = "hidden";
+			var closeBtn = box.querySelector(".lightbox__close");
+			if (focusRaf) window.cancelAnimationFrame(focusRaf);
+			if (closeBtn) {
+				focusRaf = window.requestAnimationFrame(function () {
+					focusRaf = null;
+					if (box.classList.contains("is-open")) closeBtn.focus();
+				});
+			}
+		}
+
+		function close() {
+			if (focusRaf) { window.cancelAnimationFrame(focusRaf); focusRaf = null; }
+			box.classList.remove("is-open");
+			box.setAttribute("aria-hidden", "true");
+			img.src = "about:blank";
+			document.body.style.overflow = "";
+			if (lastTrigger && typeof lastTrigger.focus === "function") {
+				lastTrigger.focus();
+			}
+			lastTrigger = null;
+		}
+
+		document.querySelectorAll(".field__open").forEach(function (link) {
+			link.addEventListener("click", function (e) {
+				e.preventDefault();
+				open(link);
+			});
+		});
+
+		box.querySelectorAll("[data-photo-close]").forEach(function (el) {
+			el.addEventListener("click", close);
+		});
+
+		document.addEventListener("keydown", function (e) {
+			if (!box.classList.contains("is-open")) return;
+			if (e.key === "Escape") close();
+		});
+	}
+
 	/* ---------- Footer year ---------- */
 	function initYear() {
 		var year = document.getElementById("year");
@@ -458,6 +519,7 @@
 		initHeroParallax();
 		initSmoothScroll();
 		initLightbox();
+		initPhotoLightbox();
 		initYear();
 	}
 
