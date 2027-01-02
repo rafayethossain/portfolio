@@ -471,11 +471,13 @@
 			}
 		}
 
+		var PHOTO_PLACEHOLDER = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
 		function close() {
 			if (focusRaf) { window.cancelAnimationFrame(focusRaf); focusRaf = null; }
 			box.classList.remove("is-open");
 			box.setAttribute("aria-hidden", "true");
-			img.src = "about:blank";
+			img.src = PHOTO_PLACEHOLDER;
 			document.body.style.overflow = "";
 			if (lastTrigger && typeof lastTrigger.focus === "function") {
 				lastTrigger.focus();
